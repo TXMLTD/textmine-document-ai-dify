@@ -1,0 +1,54 @@
+provider: textmine_document_ai
+label:
+  en_US: TextMine Document AI
+description:
+  en_US: Search with 768-dimensional TextMine embeddings and rerank passages for a question. Successful requests use your paid Document AI account.
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#E9F5FF"
+help:
+  title:
+    en_US: Document AI pricing and setup
+  url:
+    en_US: https://documents.textmine.com/pricing
+supported_model_types:
+  - text-embedding
+  - rerank
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: region
+      label:
+        en_US: Document AI region
+      required: true
+      type: select
+      options:
+        - label:
+            en_US: Sweden Central (EU)
+          value: eu
+        - label:
+            en_US: East US
+          value: us
+    - variable: api_key
+      label:
+        en_US: Regional Document AI key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your key without the Bearer prefix
+models:
+  text_embedding:
+    predefined:
+      - retrieval/embedding.yaml
+  rerank:
+    predefined:
+      - retrieval/rerank.yaml
+extra:
+  python:
+    provider_source: provider/textmine.py
+    model_sources:
+      - retrieval/embedding.py
+      - retrieval/rerank.py
