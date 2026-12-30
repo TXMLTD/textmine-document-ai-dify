@@ -1,0 +1,10 @@
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.env*
+**/.git*
+**/.venv/
+**/*.difypkg
+**/tests/
+**/.DS_Store
+**/uv.lock
