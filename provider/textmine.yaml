@@ -10,9 +10,9 @@ icon_large:
 background: "#E9F5FF"
 help:
   title:
-    en_US: Document AI pricing and setup
+    en_US: Get a regional Document AI API key
   url:
-    en_US: https://documents.textmine.com/pricing
+    en_US: https://documents.textmine.com/credits
 supported_model_types:
   - text-embedding
   - rerank
