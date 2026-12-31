@@ -4,7 +4,9 @@ Use TextMine Document Embed v5 to index text in Dify and TextMine Document Reran
 
 ## Access and cost
 
-The adapter is free. Each successful inference request uses a metered [TextMine Document AI](https://documents.textmine.com/guide) account. You need a regional API key with the appropriate model enabled. Access is currently limited to approved accounts. A TextMine workspace token, a free directory connection or an answer model key cannot pay for these requests.
+The adapter is free. Successful embedding and reranking requests are metered. If you already have a funded regional Document AI key, use it in Dify. A TextMine workspace login, free connector or model provider key cannot fund these calls.
+
+[Get a prepaid API key](https://documents.textmine.com/credits) for Sweden Central or East US. Sign in with a personal or work Microsoft account, buy a one-time US$10 pack plus applicable tax through Stripe, then choose **Create API key**. No Azure subscription is required. Keep the key in Dify’s credential store. The first 24 hours allow up to US$2 of usage from the pack. [Check prices and limits](https://documents.textmine.com/pricing).
 
 ## Connect
 
@@ -22,7 +24,7 @@ The adapter is free. Each successful inference request uses a metered [TextMine 
 
 Each API body must fit 64 KiB. The local embedding token estimate counts UTF-8 bytes plus two special tokens. It is conservative for common text. The service uses its own tokenizer for billing. Actual rerank charges appear on the Document AI account. Dify's rerank response has no price field. Filter thresholds apply after scoring. The plugin never truncates or automatically retries an over-limit request.
 
-Choose a credential restricted to the operations you need. The key owner pays for successful calls through the associated account. Avoid automatic retries after ambiguous failures. A Dify workflow can also incur separate storage or answer-model fees.
+Use a dedicated key so you can revoke Dify access independently. Ordinary keys share the regional account balance. The key owner pays for successful calls through the associated account. Avoid automatic retries after ambiguous failures. A Dify workflow can also incur separate storage or answer-model fees.
 
 ## Network and support
 
